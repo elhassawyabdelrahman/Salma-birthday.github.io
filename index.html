@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 20th Birthday Salma ❤️</title>
+  <link rel="stylesheet" href="src/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ===== MUSIC PLAYER ===== -->
+<div id="music-player">
+  <button id="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+  <audio id="bg-music" loop src="public/music.mp3"></audio>
+</div>
+
+<!-- ===== CANVAS FOR HEARTS & STARS ===== -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ===== HERO SECTION ===== -->
+<section id="hero">
+  <div class="floating-photos-bg">
+    <img src="public/salma1.jpg" class="bg-photo p1" alt="Salma"/>
+    <img src="public/salma2.jpg" class="bg-photo p2" alt="Salma"/>
+    <img src="public/salma3.jpg" class="bg-photo p3" alt="Salma"/>
+    <img src="public/salma4.jpg" class="bg-photo p4" alt="Salma"/>
+    <img src="public/salma5.jpg" class="bg-photo p5" alt="Salma"/>
+    <img src="public/salma6.jpg" class="bg-photo p6" alt="Salma"/>
+  </div>
+  <div class="hero-content">
+    <p class="hero-sub">To the most beautiful soul,</p>
+    <h1 class="hero-title">Happy 20<sup>th</sup> Birthday<br/><span class="name-glow">Salma</span> ❤️</h1>
+    <p class="hero-tagline">Today the whole world celebrates you 🌸</p>
+    <button class="gift-btn" onclick="openGift()">Open Your Gift 🎁</button>
+  </div>
+</section>
+
+<!-- ===== GIFT ENVELOPE OVERLAY ===== -->
+<div id="gift-overlay" class="hidden">
+  <button class="overlay-close-btn" onclick="closeGift()">✕</button>
+  <div id="envelope-wrap">
+    <div id="envelope">
+      <div class="env-flap"></div>
+      <div class="env-body">
+        <div class="env-heart">❤️</div>
+      </div>
+    </div>
+    <div id="letter" class="hidden">
+      <div id="letter-inner">
+        <p class="letter-greeting">My Dearest Salma,</p>
+        <p>Today you turned twenty, and I honestly don't think a simple birthday wish can describe how happy I am that you exist.</p>
+        <p>You came into my life and somehow made ordinary moments feel special. Your smile became something I look forward to, your voice became comforting, and your presence became one of my favorite parts of every day.</p>
+        <p>You have a beautiful heart, a beautiful soul, and a way of making everything around you feel warmer.</p>
+        <p>As you begin your twenties, I hope every year ahead brings you happiness, success, peace, and all the love you deserve.</p>
+        <p>Thank you for every laugh. Thank you for every memory. Thank you for being you.</p>
+        <p class="letter-closing">Happy 20th Birthday, my love.</p>
+        <p class="letter-signature">Forever cheering for you,<br/>From Your Love, <em>Abdelrahman</em> ❤️</p>
+        <button class="close-btn" onclick="closeGift()">Close ✕</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MEMORY GALLERY ===== -->
+<section id="gallery">
+  <h2 class="section-title">Memory Gallery 📸</h2>
+  <p class="section-sub">Click any photo to see it full screen</p>
+  <div class="polaroid-grid">
+    <div class="polaroid" onclick="openPhoto('public/salma1.jpg')">
+      <img src="public/salma1.jpg" alt="Memory 1"/>
+      <p>Always smiling ❤️</p>
+    </div>
+    <div class="polaroid" onclick="openPhoto('public/salma2.jpg')">
+      <img src="public/salma2.jpg" alt="Memory 2"/>
+      <p>Forever glowing 🌸</p>
+    </div>
+    <div class="polaroid" onclick="openPhoto('public/salma3.jpg')">
+      <img src="public/salma3.jpg" alt="Memory 3"/>
+      <p>Simply beautiful ✨</p>
+    </div>
+    <div class="polaroid" onclick="openPhoto('public/salma4.jpg')">
+      <img src="public/salma4.jpg" alt="Memory 4"/>
+      <p>My favorite smile 💕</p>
+    </div>
+    <div class="polaroid" onclick="openPhoto('public/salma5.jpg')">
+      <img src="public/salma5.jpg" alt="Memory 5"/>
+      <p>Pure joy 🌟</p>
+    </div>
+    <div class="polaroid" onclick="openPhoto('public/salma6.jpg')">
+      <img src="public/salma6.jpg" alt="Memory 6"/>
+      <p>My everything 🌹</p>
+    </div>
+  </div>
+  <!-- Video -->
+  <div class="video-wrap">
+    <video src="public/salma_video1.mp4" controls class="memory-video"></video>
+    <p class="video-caption">A moment worth keeping 🎞️</p>
+  </div>
+</section>
+
+<!-- Photo Lightbox -->
+<div id="lightbox" class="hidden" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="Full screen"/>
+</div>
+
+<!-- ===== FLOATING LOVE CARDS ===== -->
+<section id="love-cards">
+  <h2 class="section-title">What I Love About You 💌</h2>
+  <p class="section-sub">Click the card to reveal the next ❤️</p>
+  <div id="card-display" onclick="nextCard()">
+    <div class="love-card">
+      <span class="card-heart">❤️</span>
+      <p id="card-text">Your smile</p>
+      <p class="card-hint">tap for next →</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section id="timeline">
+  <h2 class="section-title">Your Beautiful Journey 🌸</h2>
+  <div class="timeline-wrap">
+    <div class="t-item" data-age="1">
+      <div class="t-dot">🎈</div>
+      <div class="t-content">
+        <h3>Age 1</h3>
+        <p>Your first step into the world 🌍</p>
+      </div>
+    </div>
+    <div class="t-item" data-age="5">
+      <div class="t-dot">🎂</div>
+      <div class="t-content">
+        <h3>Age 5</h3>
+        <p>Full of wonder and curiosity ✨</p>
+      </div>
+    </div>
+    <div class="t-item" data-age="10">
+      <div class="t-dot">🌸</div>
+      <div class="t-content">
+        <h3>Age 10</h3>
+        <p>Growing into someone special 🌺</p>
+      </div>
+    </div>
+    <div class="t-item" data-age="15">
+      <div class="t-dot">✨</div>
+      <div class="t-content">
+        <h3>Age 15</h3>
+        <p>Finding your light and strength 💫</p>
+      </div>
+    </div>
+    <div class="t-item t-final" data-age="20">
+      <div class="t-dot">❤️</div>
+      <div class="t-content">
+        <h3>Age 20</h3>
+        <p>The most beautiful chapter yet 🌹</p>
+      </div>
+    </div>
+  </div>
+  <div id="twenties-banner" class="hidden">
+    <span>🎉 Welcome To Your Twenties, Salma! 🎉</span>
+  </div>
+</section>
+
+<!-- ===== 20 REASONS ===== -->
+<section id="reasons">
+  <h2 class="section-title">20 Reasons I Love You ❤️</h2>
+  <div class="reasons-grid" id="reasons-grid"></div>
+</section>
+
+<!-- ===== DO NOT PRESS ===== -->
+<section id="danger-zone">
+  <button id="dontpress-btn" onclick="heartBomb()">Do Not Press 🤫</button>
+</section>
+
+<!-- Heart bomb overlay -->
+<div id="heart-bomb" class="hidden">
+  <div class="bomb-msg">I Love You ❤️</div>
+  <canvas id="heart-canvas"></canvas>
+  <button class="close-btn" onclick="closeHeartBomb()">✕</button>
+</div>
+
+<!-- ===== SECRET MESSAGE ===== -->
+<section id="secret-section">
+  <h2 class="section-title">Secret Message 🔒</h2>
+  <p class="section-sub">Only for you, my love</p>
+  <div class="secret-box">
+    <input type="password" id="secret-input" placeholder="Enter the secret code..." maxlength="6"/>
+    <button onclick="checkSecret()">Unlock 🔓</button>
+    <div id="secret-msg" class="hidden">
+      <p>💌 My darling Salma, you found it. This little secret was made just for you. No words in the world can describe how much you mean to me. Every day with you is a gift. I love you more than all the stars in this sky. Happy Birthday, my love. Forever and always — Abdelrahman ❤️</p>
+    </div>
+    <div id="secret-wrong" class="hidden">
+      <p>🙈 Not quite! Try again, my love 💕</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLOATING ENVELOPE ===== -->
+<div id="float-env" onclick="openGift()">
+  <div class="fenv-inner">💌</div>
+  <span>Open Gift</span>
+</div>
+
+<!-- ===== STARRY SKY FINALE ===== -->
+<section id="finale">
+  <canvas id="star-canvas"></canvas>
+  <div id="finale-text" class="hidden">
+    <p id="finale-line1"></p>
+    <p id="finale-line2"></p>
+    <p id="finale-line3"></p>
+  </div>
+</section>
+
+<script src="src/main.js"></script>
+</body>
+</html>
